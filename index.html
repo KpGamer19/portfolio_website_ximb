@@ -3,329 +3,285 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prince | Professional Portfolio</title>
+    <title>Prince | MBA Candidate & Technologist</title>
+    <!-- Include FontAwesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* --- CSS Variables for Easy Theming --- */
+        /* --- Premium CSS Variables --- */
         :root {
-            --bg-color: #0b0c10;
-            --surface-color: #1f2833;
-            --text-main: #c5c6c7;
-            --text-heading: #ffffff;
-            --accent-color: #66fcf1; /* Neon Cyan Accent */
-            --accent-hover: #45a29e;
-            --transition-speed: 0.3s;
+            --bg-dark: #0f172a;
+            --bg-darker: #020617;
+            --surface: rgba(30, 41, 59, 0.7);
+            --surface-hover: rgba(51, 65, 85, 0.9);
+            --text-main: #94a3b8;
+            --text-heading: #f8fafc;
+            --accent: #06b6d4; /* Vibrant Cyan */
+            --accent-glow: rgba(6, 182, 212, 0.4);
+            --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* --- Global Styles --- */
+        /* --- Global Reset & Base --- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-color);
+            background: radial-gradient(circle at top left, var(--bg-dark), var(--bg-darker));
             color: var(--text-main);
-            line-height: 1.6;
+            line-height: 1.7;
             overflow-x: hidden;
         }
 
-        h1, h2, h3 {
-            color: var(--text-heading);
-            margin-bottom: 1rem;
-        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-darker); }
+        ::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-        a {
-            text-decoration: none;
-            color: var(--text-main);
-            transition: color var(--transition-speed);
-        }
+        h1, h2, h3 { color: var(--text-heading); margin-bottom: 1rem; }
+        a { text-decoration: none; color: var(--text-main); transition: color var(--transition); }
+        a:hover { color: var(--accent); }
 
-        a:hover {
-            color: var(--accent-color);
-        }
-
-        /* --- Navigation --- */
+        /* --- Glassmorphism Navigation --- */
         nav {
             position: fixed;
             top: 0;
             width: 100%;
-            background-color: rgba(11, 12, 16, 0.95);
-            padding: 1.5rem 5%;
+            padding: 1.2rem 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            border-bottom: 1px solid var(--surface-color);
-            backdrop-filter: blur(10px);
+            background: rgba(2, 6, 23, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .logo {
             font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--accent-color);
-            letter-spacing: 2px;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-links li a {
-            font-size: 1rem;
-            font-weight: 500;
-            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--text-heading);
             letter-spacing: 1px;
         }
+        .logo span { color: var(--accent); }
+
+        .nav-links { list-style: none; display: flex; gap: 2.5rem; }
+        .nav-links li a { font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
 
         /* --- Hero Section --- */
         header {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: flex-start;
             padding: 0 10%;
-            background: linear-gradient(135deg, rgba(11,12,16,1) 0%, rgba(31,40,51,0.5) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Abstract background glow */
+        header::before {
+            content: '';
+            position: absolute;
+            top: -20%; right: -10%;
+            width: 50vw; height: 50vw;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+            z-index: -1; filter: blur(80px); opacity: 0.5;
         }
 
         .hero-subtitle {
-            color: var(--accent-color);
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
+            color: var(--accent);
+            font-size: 1.1rem;
+            font-family: monospace;
+            margin-bottom: 1rem;
             letter-spacing: 2px;
         }
 
-        .hero-title {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-        }
+        .hero-title { font-size: 4.5rem; line-height: 1.1; margin-bottom: 1rem; }
+        .hero-title span { color: var(--text-main); font-size: 3rem; display: block; }
 
         .typewriter-container {
-            font-size: 2rem;
-            height: 3rem;
-            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            height: 2.5rem;
+            margin-bottom: 2.5rem;
             color: var(--text-main);
         }
 
         .typewriter-text {
-            border-right: 3px solid var(--accent-color);
+            border-right: 3px solid var(--accent);
             padding-right: 5px;
             animation: blink 0.75s step-end infinite;
         }
 
         .btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
             padding: 0.8rem 2rem;
-            background-color: transparent;
-            color: var(--accent-color);
-            border: 2px solid var(--accent-color);
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
             border-radius: 4px;
-            font-weight: bold;
-            font-size: 1rem;
-            transition: all var(--transition-speed);
+            font-weight: 600;
+            transition: var(--transition);
             cursor: pointer;
-            text-align: center;
         }
 
         .btn:hover {
-            background-color: var(--accent-color);
-            color: var(--bg-color);
-            box-shadow: 0 0 15px rgba(102, 252, 241, 0.4);
+            background: rgba(6, 182, 212, 0.1);
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-2px);
         }
 
-        /* --- Sections General --- */
-        section {
-            padding: 100px 10%;
-        }
-
+        /* --- General Layout --- */
+        section { padding: 100px 10%; }
+        
         .section-title {
-            font-size: 2.5rem;
-            text-align: center;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
             margin-bottom: 3rem;
-            position: relative;
+            white-space: nowrap;
         }
-
         .section-title::after {
             content: '';
-            display: block;
-            width: 60px;
-            height: 3px;
-            background-color: var(--accent-color);
-            margin: 10px auto 0;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
         }
+        .section-title span { color: var(--accent); font-family: monospace; font-size: 1.2rem; }
 
         /* --- About Section --- */
-        .about-content {
-            display: flex;
+        .about-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
             gap: 4rem;
             align-items: center;
         }
 
-        .about-text {
-            flex: 1;
-            font-size: 1.1rem;
-        }
+        .about-text p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .highlight { color: var(--accent); font-weight: 600; }
 
-        .about-stats {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
+        /* Hobbies Pills */
+        .hobbies-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
         }
-
-        .stat-card {
-            background-color: var(--surface-color);
-            padding: 2rem;
-            border-radius: 8px;
-            text-align: center;
-            border-bottom: 3px solid var(--accent-color);
-            transition: transform var(--transition-speed);
+        .hobby-pill {
+            background: var(--surface);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text-heading);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
         }
+        .hobby-pill:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .hobby-pill i { color: var(--accent); }
 
-        .stat-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .stat-number {
-            font-size: 2rem;
-            color: var(--accent-color);
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-
-        /* --- Projects Section --- */
-        .projects-grid {
+        /* --- Experience & Journey (Cards) --- */
+        .cards-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
         }
 
-        .project-card {
-            background-color: var(--surface-color);
-            border-radius: 8px;
+        .card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            position: relative;
             overflow: hidden;
-            transition: transform var(--transition-speed);
+            backdrop-filter: blur(10px);
         }
 
-        .project-card:hover {
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition);
+        }
+
+        .card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: var(--surface-hover);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .card:hover::before { transform: scaleX(1); }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
         }
 
-        .project-content {
-            padding: 2rem;
-        }
+        .card-header { font-family: monospace; color: var(--accent); margin-bottom: 0.5rem; }
+        .card h3 { font-size: 1.4rem; }
 
-        .project-tags {
-            font-size: 0.85rem;
-            color: var(--accent-color);
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        /* --- Photo Gallery Section --- */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .gallery-item {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 8px;
-            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
-            filter: grayscale(40%);
-        }
-
-        .gallery-item:hover {
-            transform: scale(1.03);
-            filter: grayscale(0%);
-            box-shadow: 0 10px 20px rgba(102, 252, 241, 0.2);
-            z-index: 10;
-        }
-
-        /* --- Contact Section & Form --- */
-        .contact-container {
+        /* --- Contact Form --- */
+        .contact-content {
             max-width: 600px;
             margin: 0 auto;
             text-align: center;
         }
+        .contact-content p { margin-bottom: 2.5rem; }
 
-        .contact-container p {
-            margin-bottom: 2rem;
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            text-align: left;
-        }
-
+        .form-group { margin-bottom: 1.5rem; position: relative; }
+        
         .form-control {
             width: 100%;
-            background-color: var(--surface-color);
-            border: 2px solid transparent;
+            padding: 1rem 1.2rem;
+            background: rgba(2, 6, 23, 0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
             color: var(--text-heading);
-            padding: 1rem;
-            border-radius: 4px;
-            font-family: inherit;
             font-size: 1rem;
-            transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+            transition: var(--transition);
         }
-
-        .form-control::placeholder {
-            color: #888;
-        }
-
+        
         .form-control:focus {
             outline: none;
-            border-color: var(--accent-color);
-            box-shadow: 0 0 10px rgba(102, 252, 241, 0.15);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+            background: rgba(2, 6, 23, 0.8);
         }
-
-        textarea.form-control {
-            resize: vertical;
-            min-height: 150px;
-        }
+        textarea.form-control { resize: vertical; min-height: 150px; }
 
         /* --- Footer --- */
         footer {
             text-align: center;
             padding: 2rem;
-            background-color: var(--surface-color);
+            font-family: monospace;
             border-top: 1px solid rgba(255,255,255,0.05);
         }
 
-        /* --- Animations (Scroll Reveal) --- */
-        .hidden {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
+        /* --- Scroll Reveal Animations --- */
+        .hidden { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .show { opacity: 1; transform: translateY(0); }
 
-        .show {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        @keyframes blink { 50% { border-color: transparent; } }
 
-        @keyframes blink {
-            from, to { border-color: transparent }
-            50% { border-color: var(--accent-color); }
-        }
-
-        /* --- Responsive Design --- */
-        @media (max-width: 768px) {
-            .nav-links { display: none; } 
-            .hero-title { font-size: 3rem; }
-            .about-content { flex-direction: column; }
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 3.5rem; }
+            .nav-links { display: none; }
         }
     </style>
 </head>
@@ -333,116 +289,131 @@
 
     <!-- Navigation -->
     <nav>
-        <div class="logo">PRINCE.</div>
+        <div class="logo">Prince<span>.</span></div>
         <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#work">Work & Focus</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#home">01. Home</a></li>
+            <li><a href="#about">02. About</a></li>
+            <li><a href="#journey">03. Journey</a></li>
+            <li><a href="#contact">04. Contact</a></li>
         </ul>
     </nav>
 
     <!-- Hero Section -->
     <header id="home">
-        <p class="hero-subtitle">Hello, World!</p>
-        <h1 class="hero-title">I'm Prince</h1>
+        <p class="hero-subtitle">Hi, my name is</p>
+        <h1 class="hero-title">Prince. <span>I engineer business solutions.</span></h1>
         <div class="typewriter-container">
             <span class="typewriter-text"></span>
         </div>
-        <a href="#about" class="btn">Learn More</a>
+        <div>
+            <a href="#about" class="btn"><i class="fas fa-arrow-down"></i> Explore My Profile</a>
+        </div>
     </header>
 
     <!-- About Section -->
     <section id="about" class="hidden">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
+        <h2 class="section-title"><span>02.</span> About Me</h2>
+        <div class="about-grid">
             <div class="about-text">
-                <p>I have just begun an exciting new chapter as a student at XIMB. Coming in with a fresh perspective and a strong drive to learn, I am passionate about bridging the gap between innovative ideas and strategic execution.</p>
-                <br>
-                <p>Over the course of my time here, my goal is to dive deep into management principles, participate in rigorous case competitions, and build a network of like-minded professionals who want to make an impact.</p>
-            </div>
-            <div class="about-stats">
-                <div class="stat-card">
-                    <div class="stat-number">XIMB</div>
-                    <div>New Journey Begun</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">100%</div>
-                    <div>Driven & Ready</div>
+                <p>Hello! I am a newly enrolled <span class="highlight">MBA Business Management (BM) candidate at XIMB</span>. I bring a highly unconventional and effective background to the table: bridging the gap between rigorous technical development and practical financial management.</p>
+                <p>My academic foundation is rooted in technology, having graduated with a <span class="highlight">BSc in Computer Science (8.58 CGPA)</span>. However, my real-world experience extends far beyond code. I have operated as a Financial Manager in my family's business and successfully built and sold independent software applications.</p>
+                <p>When I step away from the desk, I stay sharp through a variety of competitive and analytical hobbies:</p>
+                
+                <div class="hobbies-container">
+                    <div class="hobby-pill"><i class="fas fa-cube"></i> Speedcubing</div>
+                    <div class="hobby-pill"><i class="fas fa-cricket-bat-ball"></i> Cricket</div>
+                    <div class="hobby-pill"><i class="fas fa-table-tennis-paddle-ball"></i> Badminton</div>
+                    <div class="hobby-pill"><i class="fas fa-gamepad"></i> Gaming</div>
+                    <div class="hobby-pill"><i class="fas fa-book"></i> Reading</div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Focus & Past Work Section -->
-    <section id="work" class="hidden">
-        <h2 class="section-title">Focus Areas & Past Work</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-content">
-                    <span class="project-tags">Academic Focus</span>
-                    <h3>Strategic Management</h3>
-                    <p>Currently focusing on understanding organizational structures, competitive advantages, and long-term business planning methodologies.</p>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-content">
-                    <span class="project-tags">Previous Project</span>
-                    <h3>[Insert Undergrad Project]</h3>
-                    <p>A placeholder for a notable project, research paper, or technical build from your previous degree or internship.</p>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-content">
-                    <span class="project-tags">Future Goal</span>
-                    <h3>Consulting & Analytics</h3>
-                    <p>Aiming to leverage data-driven insights to solve complex business problems and optimize corporate workflows.</p>
+            <!-- Decorative Visual Element -->
+            <div style="position: relative; display: flex; justify-content: center; align-items: center;">
+                <div style="width: 300px; height: 300px; border: 2px solid var(--accent); border-radius: 8px; position: absolute; top: 20px; left: 20px; z-index: -1; transition: var(--transition);"></div>
+                <div style="width: 300px; height: 300px; background: var(--surface); border-radius: 8px; display: flex; justify-content: center; align-items: center; text-align: center; padding: 2rem;">
+                    <i class="fas fa-chart-pie" style="font-size: 5rem; color: rgba(255,255,255,0.1); position: absolute;"></i>
+                    <h3 style="z-index: 1;">Tech meets Management</h3>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Photo Gallery Section -->
-    <section id="gallery" class="hidden">
-        <h2 class="section-title">Life & Vision</h2>
-        <div class="gallery-grid">
-            <!-- Using high-quality placeholder images. Replace src with your own images once you get some good shots on campus! -->
-            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80" alt="Team Work" class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80" alt="Presentation" class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" alt="Working" class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="Analysis" class="gallery-item">
+    <!-- Experience / Journey Section -->
+    <section id="journey" class="hidden">
+        <h2 class="section-title"><span>03.</span> The Journey So Far</h2>
+        <div class="cards-grid">
+            
+            <!-- Card 1 -->
+            <div class="card">
+                <i class="fas fa-university card-icon"></i>
+                <div class="card-header">Present</div>
+                <h3>MBA-BM at XIMB</h3>
+                <p>Currently pursuing my MBA in Business Management. Aiming to refine my strategic thinking, network with industry leaders, and leverage my technical background to solve complex corporate challenges.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <i class="fas fa-chart-line card-icon"></i>
+                <div class="card-header">1.5+ Years Exp.</div>
+                <h3>Financial Manager</h3>
+                <p>Managed financial operations within my family business. Oversaw budgeting, cash flow management, and strategic financial planning, providing me with hands-on exposure to real-world business mechanics.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <i class="fas fa-code card-icon"></i>
+                <div class="card-header">Entrepreneurship</div>
+                <h3>App Development & Sales</h3>
+                <p>Designed, programmed, and launched several software applications. Successfully negotiated and sold these digital products to individual buyers, handling the entire end-to-end product lifecycle.</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <i class="fas fa-graduation-cap card-icon"></i>
+                <div class="card-header">Academics</div>
+                <h3>BSc Computer Science</h3>
+                <p>Graduated with strong academic standing, securing an 8.58 CGPA. Built a robust foundation in algorithms, software architecture, and logical problem-solving.</p>
+            </div>
+
         </div>
     </section>
 
     <!-- Contact Section -->
     <section id="contact" class="hidden">
-        <h2 class="section-title">Get In Touch</h2>
-        <div class="contact-container">
-            <p>I am always open to connecting with peers, mentors, and industry professionals. Drop a message below and let's start a conversation.</p>
+        <h2 class="section-title" style="justify-content: center;"><span>04.</span> Get In Touch</h2>
+        <div class="contact-content">
+            <p>I am currently open to networking, collaborations, and discussions regarding the intersection of technology and business strategy. My inbox is always open.</p>
             
-            <form class="contact-form" action="mailto:your.email@example.com" method="POST" enctype="text/plain">
-                <input type="text" class="form-control" name="Name" placeholder="Your Name" required>
-                <input type="email" class="form-control" name="Email" placeholder="Your Email Address" required>
-                <input type="text" class="form-control" name="Subject" placeholder="Subject" required>
-                <textarea class="form-control" name="Message" placeholder="Type your message here..." required></textarea>
-                <button type="submit" class="btn">Send Message</button>
+            <form action="mailto:your.email@example.com" method="POST" enctype="text/plain">
+                <div class="form-group">
+                    <input type="text" class="form-control" name="Name" placeholder="Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" name="Email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea class="form-control" name="Message" placeholder="Message" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; justify-content: center; padding: 1rem;">
+                    Send Message <i class="fas fa-paper-plane"></i>
+                </button>
             </form>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Prince. Built for XIMB.</p>
+        <p>Built with precision by Prince. <br> &copy; 2026</p>
     </footer>
 
     <!-- JavaScript -->
     <script>
-        // --- 1. Typing Effect Logic ---
+        // --- Typing Effect ---
         const phrases = [
-            "A Management Student.",
-            "A Future Leader.",
-            "Ready to Learn."
+            "MBA-BM Candidate at XIMB.",
+            "App Developer.",
+            "Financial Strategist.",
+            "Speedcuber."
         ];
         let phraseIndex = 0;
         let charIndex = 0;
@@ -460,7 +431,7 @@
                 charIndex++;
             }
 
-            let typingSpeed = isDeleting ? 50 : 100;
+            let typingSpeed = isDeleting ? 40 : 80;
 
             if (!isDeleting && charIndex === currentPhrase.length) {
                 typingSpeed = 2000;
@@ -468,7 +439,7 @@
             } else if (isDeleting && charIndex === 0) {
                 isDeleting = false;
                 phraseIndex = (phraseIndex + 1) % phrases.length;
-                typingSpeed = 500;
+                typingSpeed = 400;
             }
 
             setTimeout(typeEffect, typingSpeed);
@@ -476,7 +447,7 @@
 
         document.addEventListener('DOMContentLoaded', typeEffect);
 
-        // --- 2. Scroll Reveal Animation Logic ---
+        // --- Scroll Reveal Animation ---
         const observerOptions = {
             root: null,
             rootMargin: '0px',
