@@ -3,468 +3,506 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prince | MBA Candidate & Technologist</title>
-    <!-- Include FontAwesome for professional icons -->
+    <title>PRINCE | System Override</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        /* --- Premium CSS Variables --- */
+        /* --- CORE VARIABLES --- */
         :root {
-            --bg-dark: #0f172a;
-            --bg-darker: #020617;
-            --surface: rgba(30, 41, 59, 0.7);
-            --surface-hover: rgba(51, 65, 85, 0.9);
-            --text-main: #94a3b8;
-            --text-heading: #f8fafc;
-            --accent: #06b6d4; /* Vibrant Cyan */
-            --accent-glow: rgba(6, 182, 212, 0.4);
-            --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --bg: #030305;
+            --text: #e2e8f0;
+            --cyan: #00f0ff;
+            --pink: #ff003c;
+            --purple: #7a00ff;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --card-border: rgba(0, 240, 255, 0.2);
         }
 
-        /* --- Global Reset & Base --- */
+        /* --- GLOBAL & CURSOR --- */
         * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            scroll-behavior: smooth;
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: none;
         }
 
         body {
-            background: radial-gradient(circle at top left, var(--bg-dark), var(--bg-darker));
-            color: var(--text-main);
-            line-height: 1.7;
+            background-color: var(--bg);
+            color: var(--text);
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-darker); }
-        ::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-
-        h1, h2, h3 { color: var(--text-heading); margin-bottom: 1rem; }
-        a { text-decoration: none; color: var(--text-main); transition: color var(--transition); }
-        a:hover { color: var(--accent); }
-
-        /* --- Glassmorphism Navigation --- */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.2rem 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            background: rgba(2, 6, 23, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        .cursor-dot {
+            width: 8px; height: 8px; background: var(--cyan);
+            border-radius: 50%; position: fixed; top: 0; left: 0;
+            pointer-events: none; z-index: 9999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px var(--cyan);
+        }
+        .cursor-outline {
+            width: 40px; height: 40px; border: 1px solid var(--pink);
+            border-radius: 50%; position: fixed; top: 0; left: 0;
+            pointer-events: none; z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s;
         }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--text-heading);
-            letter-spacing: 1px;
+        /* --- PRELOADER (BOOT SEQUENCE) --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg); z-index: 10000;
+            display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+            padding: 10%; font-family: monospace; color: var(--cyan);
+            transition: opacity 0.8s ease;
         }
-        .logo span { color: var(--accent); }
+        .boot-text { font-size: 1.2rem; margin-bottom: 10px; opacity: 0; }
+        .boot-text.active { opacity: 1; text-shadow: 0 0 8px var(--cyan); }
 
-        .nav-links { list-style: none; display: flex; gap: 2.5rem; }
-        .nav-links li a { font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-
-        /* --- Hero Section --- */
-        header {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 0 10%;
-            position: relative;
-            overflow: hidden;
+        /* --- CANVAS BACKGROUND --- */
+        #canvas-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; opacity: 0.6;
         }
 
-        /* Abstract background glow */
-        header::before {
-            content: '';
-            position: absolute;
-            top: -20%; right: -10%;
-            width: 50vw; height: 50vw;
-            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
-            z-index: -1; filter: blur(80px); opacity: 0.5;
-        }
-
-        .hero-subtitle {
-            color: var(--accent);
-            font-size: 1.1rem;
-            font-family: monospace;
-            margin-bottom: 1rem;
-            letter-spacing: 2px;
-        }
-
-        .hero-title { font-size: 4.5rem; line-height: 1.1; margin-bottom: 1rem; }
-        .hero-title span { color: var(--text-main); font-size: 3rem; display: block; }
-
-        .typewriter-container {
-            font-size: 1.5rem;
-            height: 2.5rem;
-            margin-bottom: 2.5rem;
-            color: var(--text-main);
-        }
-
-        .typewriter-text {
-            border-right: 3px solid var(--accent);
-            padding-right: 5px;
-            animation: blink 0.75s step-end infinite;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 0.8rem 2rem;
-            background: transparent;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            border-radius: 4px;
-            font-weight: 600;
-            transition: var(--transition);
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background: rgba(6, 182, 212, 0.1);
-            box-shadow: 0 0 20px var(--accent-glow);
-            transform: translateY(-2px);
-        }
-
-        /* --- General Layout --- */
-        section { padding: 100px 10%; }
+        /* --- LAYOUT --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 10; }
+        .section-wrapper { padding-top: 100px; }
         
+        nav { padding: 2rem 0; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Syncopate', sans-serif; font-size: 1.5rem; letter-spacing: 2px; }
+        .logo span { color: var(--pink); text-shadow: 0 0 15px var(--pink); }
+
+        /* --- BUTTON --- */
+        .cyber-btn {
+            display: inline-block; margin-top: 40px; padding: 15px 40px;
+            background: transparent; color: var(--text); text-decoration: none;
+            font-family: 'Syncopate', sans-serif; font-size: 1rem; letter-spacing: 2px;
+            border: 2px solid var(--cyan); position: relative; overflow: hidden;
+            text-transform: uppercase; transition: 0.3s; cursor: none;
+        }
+        .cyber-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: var(--cyan); transition: 0.3s; z-index: -1;
+        }
+        .cyber-btn:hover::before { left: 0; }
+        .cyber-btn:hover { color: var(--bg); box-shadow: 0 0 20px var(--cyan); }
+        
+        .nav-btn { margin-top: 0; padding: 10px 20px; font-size: 0.8rem; }
+
+        /* --- HERO --- */
+        header { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; position: relative; align-items: flex-start;}
+        .hero-title {
+            font-family: 'Syncopate', sans-serif; font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1; text-transform: uppercase; position: relative; display: inline-block;
+        }
+        .hero-title::before, .hero-title::after {
+            content: "PRINCE"; position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.8;
+        }
+        .hero-title::before { color: var(--cyan); z-index: -1; transform: translate(-4px, 2px); }
+        .hero-title::after { color: var(--pink); z-index: -2; transform: translate(4px, -2px); }
+        .hero-subtitle { font-size: 1.5rem; color: var(--cyan); margin-top: 1rem; letter-spacing: 4px; text-transform: uppercase; }
+
+        /* --- SECTIONS --- */
         .section-title {
-            font-size: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 3rem;
-            white-space: nowrap;
-        }
-        .section-title::after {
-            content: '';
-            width: 100%;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.1);
-        }
-        .section-title span { color: var(--accent); font-family: monospace; font-size: 1.2rem; }
-
-        /* --- About Section --- */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 3fr 2fr;
-            gap: 4rem;
-            align-items: center;
+            font-family: 'Syncopate', sans-serif; font-size: 2.5rem; margin-bottom: 40px;
+            text-transform: uppercase; border-bottom: 2px solid var(--purple);
+            padding-bottom: 10px; display: inline-block;
         }
 
-        .about-text p { margin-bottom: 1.5rem; font-size: 1.1rem; }
-        .highlight { color: var(--accent); font-weight: 600; }
-
-        /* Hobbies Pills */
-        .hobbies-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 2rem;
+        /* --- ABOUT ME --- */
+        .about-text {
+            font-size: 1.2rem; line-height: 1.8; color: #a0aec0;
+            background: var(--card-bg); border-left: 4px solid var(--cyan);
+            padding: 30px; border-radius: 0 15px 15px 0; backdrop-filter: blur(10px);
+            max-width: 800px;
         }
-        .hobby-pill {
-            background: var(--surface);
-            padding: 0.5rem 1rem;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            color: var(--text-heading);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border: 1px solid rgba(255,255,255,0.05);
-            transition: var(--transition);
-        }
-        .hobby-pill:hover { border-color: var(--accent); transform: translateY(-3px); }
-        .hobby-pill i { color: var(--accent); }
+        .highlight { color: var(--pink); font-weight: bold; }
 
-        /* --- Experience & Journey (Cards) --- */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+        /* --- BACKGROUND (3D CARDS) --- */
+        .grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; perspective: 1000px; }
+        .tilt-card {
+            background: var(--card-bg); border: 1px solid var(--card-border); padding: 40px 30px;
+            border-radius: 15px; backdrop-filter: blur(10px); transform-style: preserve-3d;
+            transition: transform 0.1s; position: relative; overflow: hidden;
+        }
+        .tilt-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+            background: linear-gradient(90deg, var(--cyan), var(--pink));
+        }
+        .card-icon { font-size: 2.5rem; margin-bottom: 20px; color: var(--cyan); transform: translateZ(40px); }
+        .tilt-card h3 { font-size: 1.5rem; margin-bottom: 10px; transform: translateZ(30px); }
+        .tilt-card p { color: #a0aec0; transform: translateZ(20px); }
+        .stat-badge {
+            position: absolute; top: 20px; right: 20px; background: rgba(255,0,60,0.2); color: var(--pink);
+            padding: 5px 10px; border-radius: 4px; font-weight: bold; font-family: monospace; transform: translateZ(30px);
         }
 
-        .card {
-            background: var(--surface);
-            border-radius: 12px;
-            padding: 2.5rem 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
+        /* --- SKILLS --- */
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 15px; }
+        .skill-tag {
+            padding: 12px 25px; background: transparent; border: 1px solid var(--cyan);
+            color: var(--text); border-radius: 50px; font-family: monospace; font-size: 1.1rem;
+            transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .skill-tag:hover {
+            background: var(--cyan); color: var(--bg); box-shadow: 0 0 15px var(--cyan); transform: translateY(-5px);
         }
 
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 3px;
-            background: var(--accent);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform var(--transition);
+        /* --- HOBBIES --- */
+        .hobbies-wrapper {
+            margin-top: 20px; padding: 30px 0; border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border); overflow: hidden; white-space: nowrap;
+            position: relative; background: rgba(122, 0, 255, 0.05);
         }
-
-        .card:hover {
-            transform: translateY(-10px);
-            background: var(--surface-hover);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        .hobbies-track { display: inline-block; animation: scroll 15s linear infinite; }
+        .hobby-item {
+            display: inline-block; font-size: 1.5rem; margin: 0 40px; font-family: 'Syncopate', sans-serif;
+            color: transparent; -webkit-text-stroke: 1px var(--cyan); text-transform: uppercase; transition: color 0.3s;
         }
-        .card:hover::before { transform: scaleX(1); }
+        .hobby-item:hover { color: var(--cyan); text-shadow: 0 0 15px var(--cyan); }
 
-        .card-icon {
-            font-size: 2.5rem;
-            color: var(--accent);
-            margin-bottom: 1.5rem;
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- MODAL (CONTACT BOX) --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(3, 3, 5, 0.85); backdrop-filter: blur(10px);
+            z-index: 20000; display: flex; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden; transition: 0.3s ease;
         }
-
-        .card-header { font-family: monospace; color: var(--accent); margin-bottom: 0.5rem; }
-        .card h3 { font-size: 1.4rem; }
-
-        /* --- Contact Form --- */
-        .contact-content {
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        .contact-content p { margin-bottom: 2.5rem; }
-
-        .form-group { margin-bottom: 1.5rem; position: relative; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
         
-        .form-control {
-            width: 100%;
-            padding: 1rem 1.2rem;
-            background: rgba(2, 6, 23, 0.5);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 8px;
-            color: var(--text-heading);
-            font-size: 1rem;
-            transition: var(--transition);
+        .modal-content {
+            width: 90%; max-width: 450px; text-align: center;
+            transform: scale(0.8) translateY(20px); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
         
-        .form-control:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 15px var(--accent-glow);
-            background: rgba(2, 6, 23, 0.8);
+        .close-btn {
+            position: absolute; top: 15px; right: 20px; background: none; border: none;
+            color: var(--pink); font-family: 'Space Grotesk', sans-serif; font-weight: bold;
+            font-size: 1rem; z-index: 10; letter-spacing: 2px;
         }
-        textarea.form-control { resize: vertical; min-height: 150px; }
+        .close-btn:hover { text-shadow: 0 0 10px var(--pink); }
+        
+        .social-links { display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
+        .social-btn { margin-top: 0; padding: 15px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 15px; }
+        .social-btn i { font-size: 1.5rem; }
 
-        /* --- Footer --- */
-        footer {
-            text-align: center;
-            padding: 2rem;
-            font-family: monospace;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-
-        /* --- Scroll Reveal Animations --- */
-        .hidden { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
-        .show { opacity: 1; transform: translateY(0); }
-
-        @keyframes blink { 50% { border-color: transparent; } }
-
-        /* --- Mobile Responsiveness --- */
-        @media (max-width: 900px) {
-            .about-grid { grid-template-columns: 1fr; }
-            .hero-title { font-size: 3.5rem; }
-            .nav-links { display: none; }
+        /* Media Queries */
+        @media (max-width: 768px) {
+            * { cursor: auto; } .cursor-dot, .cursor-outline { display: none; } #canvas-bg { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">Prince<span>.</span></div>
-        <ul class="nav-links">
-            <li><a href="#home">01. Home</a></li>
-            <li><a href="#about">02. About</a></li>
-            <li><a href="#journey">03. Journey</a></li>
-            <li><a href="#contact">04. Contact</a></li>
-        </ul>
-    </nav>
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
 
-    <!-- Hero Section -->
-    <header id="home">
-        <p class="hero-subtitle">Hi, my name is</p>
-        <h1 class="hero-title">Prince. <span>I engineer business solutions.</span></h1>
-        <div class="typewriter-container">
-            <span class="typewriter-text"></span>
-        </div>
-        <div>
-            <a href="#about" class="btn"><i class="fas fa-arrow-down"></i> Explore My Profile</a>
-        </div>
-    </header>
+    <!-- PRELOADER BOOT SEQUENCE -->
+    <div id="preloader">
+        <div class="boot-text" id="b1">>> INITIALIZING SYSTEM...</div>
+        <div class="boot-text" id="b2">>> RETRIEVING REQUIREMENT DATA: ABOUT, BACKGROUND, SKILLS, HOBBIES...</div>
+        <div class="boot-text" id="b3">>> LOADING PORTFOLIO ALGORITHMS... OK.</div>
+        <div class="boot-text" id="b4">>> EXECUTING MBA-BM PROTOCOL (XIMB)...</div>
+        <div class="boot-text" id="b5">>> ACCESS GRANTED. WELCOME.</div>
+    </div>
 
-    <!-- About Section -->
-    <section id="about" class="hidden">
-        <h2 class="section-title"><span>02.</span> About Me</h2>
-        <div class="about-grid">
+    <!-- INTERACTIVE BACKGROUND -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- CONTACT MODAL -->
+    <div id="contact-modal" class="modal-overlay">
+        <div class="modal-content tilt-card">
+            <button id="close-modal" class="close-btn">[X] DISCONNECT</button>
+            <h2 class="section-title" style="margin: 0; font-size: 1.5rem; padding-bottom: 5px;">COMM_LINKS //</h2>
+            <div class="social-links">
+               <a href="#" id="copy-email-btn" class="cyber-btn social-btn"><i class="fas fa-copy"></i> <span id="email-text">COPY_EMAIL_ADDRESS</span></a>
+                <a href="https://linkedin.com/in/prince-ramawat-ba2700188" target="_blank" class="cyber-btn social-btn"><i class="fab fa-linkedin-in"></i> LINKEDIN_NODE</a>
+                <a href="https://instagram.com/prince_ramawat_18" target="_blank" class="cyber-btn social-btn"><i class="fab fa-instagram"></i> INSTAGRAM_GRID</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- NAV -->
+        <nav>
+            <div class="logo">PRINCE<span>_</span></div>
+            <!-- Changed this to trigger the modal -->
+            <a href="#" id="open-modal-btn" class="cyber-btn nav-btn">INITIATE_CONTACT</a>
+        </nav>
+
+        <!-- HERO -->
+        <header>
+            <h1 class="hero-title">PRINCE</h1>
+            <h2 class="hero-subtitle">MBA Candidate x Technologist</h2>
+            <div><a href="#background" class="cyber-btn">ACCESS_DATABASE</a></div>
+        </header>
+
+        <!-- 1. ABOUT ME -->
+        <div class="section-wrapper" id="about">
+            <h2 class="section-title">ABOUT ME //</h2>
             <div class="about-text">
-                <p>Hello! I am a newly enrolled <span class="highlight">MBA Business Management (BM) candidate at XIMB</span>. I bring a highly unconventional and effective background to the table: bridging the gap between rigorous technical development and practical financial management.</p>
-                <p>My academic foundation is rooted in technology, having graduated with a <span class="highlight">BSc in Computer Science (8.58 CGPA)</span>. However, my real-world experience extends far beyond code. I have operated as a Financial Manager in my family's business and successfully built and sold independent software applications.</p>
-                <p>When I step away from the desk, I stay sharp through a variety of competitive and analytical hobbies:</p>
-                
-                <div class="hobbies-container">
-                    <div class="hobby-pill"><i class="fas fa-cube"></i> Speedcubing</div>
-                    <div class="hobby-pill"><i class="fas fa-cricket-bat-ball"></i> Cricket</div>
-                    <div class="hobby-pill"><i class="fas fa-table-tennis-paddle-ball"></i> Badminton</div>
-                    <div class="hobby-pill"><i class="fas fa-gamepad"></i> Gaming</div>
-                    <div class="hobby-pill"><i class="fas fa-book"></i> Reading</div>
-                </div>
+                > Hello, World. I am Prince, an incoming <span class="highlight">MBA-BM candidate at XIMB</span>. <br><br>
+                > I operate at the intersection of technology and business strategy. I don't just understand corporate logic; I have built the underlying architecture that runs it. My goal is to leverage data, algorithmic thinking, and modern financial management to disrupt the conventional corporate landscape and drive strategic innovation.
             </div>
-            <!-- Decorative Visual Element -->
-            <div style="position: relative; display: flex; justify-content: center; align-items: center;">
-                <div style="width: 300px; height: 300px; border: 2px solid var(--accent); border-radius: 8px; position: absolute; top: 20px; left: 20px; z-index: -1; transition: var(--transition);"></div>
-                <div style="width: 300px; height: 300px; background: var(--surface); border-radius: 8px; display: flex; justify-content: center; align-items: center; text-align: center; padding: 2rem;">
-                    <i class="fas fa-chart-pie" style="font-size: 5rem; color: rgba(255,255,255,0.1); position: absolute;"></i>
-                    <h3 style="z-index: 1;">Tech meets Management</h3>
+        </div>
+
+        <!-- 2. BACKGROUND -->
+        <div class="section-wrapper" id="background">
+            <h2 class="section-title">BACKGROUND //</h2>
+            <div class="grid-layout">
+                <div class="tilt-card">
+                    <div class="stat-badge">CURRENT</div>
+                    <i class="fas fa-university card-icon"></i>
+                    <h3>XIMB MBA-BM</h3>
+                    <p>My latest chapter. Executing advanced frameworks in Business Management to upgrade my strategic thinking and corporate networking architecture.</p>
+                </div>
+                <div class="tilt-card">
+                    <div class="stat-badge">1.5 YRS</div>
+                    <i class="fas fa-chart-line card-icon" style="color: var(--pink)"></i>
+                    <h3>Financial Manager</h3>
+                    <p>Oversaw cash flow operations and forecasting for my family business. Real-world execution of revenue optimization and risk management.</p>
+                </div>
+                <div class="tilt-card">
+                    <div class="stat-badge">FOUNDER</div>
+                    <i class="fas fa-terminal card-icon" style="color: var(--purple)"></i>
+                    <h3>App Dev & Sales</h3>
+                    <p>Engineered, launched, and monetized independent software applications. Successfully negotiated sales directly to individual buyers.</p>
+                </div>
+                <div class="tilt-card">
+                    <div class="stat-badge">8.58 CGPA</div>
+                    <i class="fas fa-microchip card-icon"></i>
+                    <h3>BSc Computer Science</h3>
+                    <p>Where it all started. Built a core logic processor with deep knowledge of system architecture, coding languages, and problem-solving paradigms.</p>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Experience / Journey Section -->
-    <section id="journey" class="hidden">
-        <h2 class="section-title"><span>03.</span> The Journey So Far</h2>
-        <div class="cards-grid">
-            
-            <!-- Card 1 -->
-            <div class="card">
-                <i class="fas fa-university card-icon"></i>
-                <div class="card-header">Present</div>
-                <h3>MBA-BM at XIMB</h3>
-                <p>Currently pursuing my MBA in Business Management. Aiming to refine my strategic thinking, network with industry leaders, and leverage my technical background to solve complex corporate challenges.</p>
+        <!-- 3. SKILLS -->
+        <div class="section-wrapper" id="skills">
+            <h2 class="section-title">SKILLS //</h2>
+            <div class="skills-grid">
+                <span class="skill-tag">App Development</span>
+                <span class="skill-tag">Financial Data Management</span>
+                <span class="skill-tag">Strategic Planning</span>
+                <span class="skill-tag">Content Creation</span>
+                <span class="skill-tag">Product Monetization</span>
+                <span class="skill-tag">Data Analytics</span>
             </div>
-
-            <!-- Card 2 -->
-            <div class="card">
-                <i class="fas fa-chart-line card-icon"></i>
-                <div class="card-header">1.5+ Years Exp.</div>
-                <h3>Financial Manager</h3>
-                <p>Managed financial operations within my family business. Oversaw budgeting, cash flow management, and strategic financial planning, providing me with hands-on exposure to real-world business mechanics.</p>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="card">
-                <i class="fas fa-code card-icon"></i>
-                <div class="card-header">Entrepreneurship</div>
-                <h3>App Development & Sales</h3>
-                <p>Designed, programmed, and launched several software applications. Successfully negotiated and sold these digital products to individual buyers, handling the entire end-to-end product lifecycle.</p>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="card">
-                <i class="fas fa-graduation-cap card-icon"></i>
-                <div class="card-header">Academics</div>
-                <h3>BSc Computer Science</h3>
-                <p>Graduated with strong academic standing, securing an 8.58 CGPA. Built a robust foundation in algorithms, software architecture, and logical problem-solving.</p>
-            </div>
-
         </div>
-    </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="hidden">
-        <h2 class="section-title" style="justify-content: center;"><span>04.</span> Get In Touch</h2>
-        <div class="contact-content">
-            <p>I am currently open to networking, collaborations, and discussions regarding the intersection of technology and business strategy. My inbox is always open.</p>
-            
-            <form action="mailto:your.email@example.com" method="POST" enctype="text/plain">
-                <div class="form-group">
-                    <input type="text" class="form-control" name="Name" placeholder="Name" required>
+        <!-- 4. HOBBIES & INTERESTS -->
+        <div class="section-wrapper" id="hobbies" style="margin-bottom: 100px;">
+            <h2 class="section-title">HOBBIES & INTERESTS //</h2>
+            <p style="color: #a0aec0; margin-bottom: 20px; font-size: 1.1rem;">Offline execution protocols when I step away from the terminal:</p>
+            <div class="hobbies-wrapper">
+                <div class="hobbies-track">
+                    <span class="hobby-item"><i class="fas fa-cube"></i> Speedcubing</span>
+                    <span class="hobby-item"><i class="fas fa-gamepad"></i> Gaming</span>
+                    <span class="hobby-item"><i class="fas fa-cricket-bat-ball"></i> Cricket</span>
+                    <span class="hobby-item"><i class="fas fa-table-tennis-paddle-ball"></i> Badminton</span>
+                    <span class="hobby-item"><i class="fas fa-book-open"></i> Reading</span>
+                    
+                    <span class="hobby-item"><i class="fas fa-cube"></i> Speedcubing</span>
+                    <span class="hobby-item"><i class="fas fa-gamepad"></i> Gaming</span>
+                    <span class="hobby-item"><i class="fas fa-cricket-bat-ball"></i> Cricket</span>
+                    <span class="hobby-item"><i class="fas fa-table-tennis-paddle-ball"></i> Badminton</span>
+                    <span class="hobby-item"><i class="fas fa-book-open"></i> Reading</span>
                 </div>
-                <div class="form-group">
-                    <input type="email" class="form-control" name="Email" placeholder="Email" required>
-                </div>
-                <div class="form-group">
-                    <textarea class="form-control" name="Message" placeholder="Message" required></textarea>
-                </div>
-                <button type="submit" class="btn" style="width: 100%; justify-content: center; padding: 1rem;">
-                    Send Message <i class="fas fa-paper-plane"></i>
-                </button>
-            </form>
+            </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>Built with precision by Prince. <br> &copy; 2026</p>
-    </footer>
-
-    <!-- JavaScript -->
+    <!-- SCRIPTS -->
     <script>
-        // --- Typing Effect ---
-        const phrases = [
-            "MBA-BM Candidate at XIMB.",
-            "App Developer.",
-            "Financial Strategist.",
-            "Speedcuber."
+        // --- 1. BOOT SEQUENCE LOGIC ---
+        const preloader = document.getElementById('preloader');
+        const lines = [
+            { id: 'b1', delay: 200 },
+            { id: 'b2', delay: 800 },
+            { id: 'b3', delay: 1400 },
+            { id: 'b4', delay: 2000 },
+            { id: 'b5', delay: 2600 }
         ];
-        let phraseIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typewriterElement = document.querySelector('.typewriter-text');
 
-        function typeEffect() {
-            const currentPhrase = phrases[phraseIndex];
+        lines.forEach(line => {
+            setTimeout(() => {
+                document.getElementById(line.id).classList.add('active');
+            }, line.delay);
+        });
+
+        setTimeout(() => {
+            preloader.style.opacity = '0';
+            setTimeout(() => preloader.style.display = 'none', 800);
+        }, 3600);
+
+        // --- 2. MODAL LOGIC ---
+        const modal = document.getElementById('contact-modal');
+        const openModalBtn = document.getElementById('open-modal-btn');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        openModalBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.classList.add('active');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // --- 3. CUSTOM CURSOR LOGIC ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        const hoverTargets = document.querySelectorAll('a, button, .tilt-card, .hobby-item, .skill-tag');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
             
-            if (isDeleting) {
-                typewriterElement.textContent = currentPhrase.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typewriterElement.textContent = currentPhrase.substring(0, charIndex + 1);
-                charIndex++;
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.borderColor = 'var(--cyan)';
+                cursorOutline.style.background = 'rgba(0, 240, 255, 0.1)';
+            });
+            target.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.borderColor = 'var(--pink)';
+                cursorOutline.style.background = 'transparent';
+            });
+        });
+
+        // --- 4. VANILLA 3D TILT EFFECT ---
+        const cards = document.querySelectorAll('.tilt-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -15;
+                const rotateY = ((x - centerX) / centerX) * 15;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                card.style.transition = `transform 0.5s ease`;
+            });
+            
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = `none`;
+            });
+        });
+
+        // --- 5. CANVAS PARTICLE NETWORK ---
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        const mouse = { x: null, y: null };
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 1;
+                this.vy = (Math.random() - 0.5) * 1;
+                this.radius = Math.random() * 2;
             }
-
-            let typingSpeed = isDeleting ? 40 : 80;
-
-            if (!isDeleting && charIndex === currentPhrase.length) {
-                typingSpeed = 2000;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % phrases.length;
-                typingSpeed = 400;
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
             }
-
-            setTimeout(typeEffect, typingSpeed);
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#ff003c';
+                ctx.fill();
+            }
         }
 
-        document.addEventListener('DOMContentLoaded', typeEffect);
+        const particleCount = window.innerWidth > 768 ? 80 : 30;
+        for (let i = 0; i < particleCount; i++) particles.push(new Particle());
 
-        // --- Scroll Reveal Animation ---
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15
-        };
-
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show');
-                    observer.unobserve(entry.target);
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 120) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${1 - distance/120})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
                 }
-            });
-        }, observerOptions);
-
-        const hiddenElements = document.querySelectorAll('.hidden');
-        hiddenElements.forEach((el) => observer.observe(el));
+                
+                if (mouse.x != null && mouse.y != null) {
+                    const dx = particles[i].x - mouse.x;
+                    const dy = particles[i].y - mouse.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 0, 60, ${1 - distance/150})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
     </script>
 </body>
 </html>
